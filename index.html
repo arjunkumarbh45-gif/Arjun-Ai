@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arjun AI – Ultimate AI Creator Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: #070514;
+      background-image: 
+        radial-gradient(circle at 18% 12%, rgba(124, 58, 237, 0.35) 0%, transparent 42%),
+        radial-gradient(circle at 75% 15%, rgba(59, 130, 246, 0.28) 0%, transparent 40%),
+        radial-gradient(circle at 85% 65%, rgba(147, 51, 234, 0.3) 0%, transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(79, 70, 229, 0.3) 0%, transparent 40%);
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .handwriting {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Glass Panels */
+    .glass-panel {
+      background: rgba(15, 13, 35, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .glass-card {
+      background: rgba(20, 18, 48, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(168, 85, 247, 0.65);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.35);
+      background: rgba(30, 26, 68, 0.88);
+    }
+
+    /* Agent Gradients */
+    .agent-insta {
+      background: linear-gradient(135deg, rgba(131, 24, 67, 0.75) 0%, rgba(35, 16, 66, 0.85) 100%);
+      border: 1px solid rgba(236, 72, 153, 0.45);
+      box-shadow: 0 0 25px rgba(236, 72, 153, 0.15);
+    }
+    .agent-yt {
+      background: linear-gradient(135deg, rgba(127, 29, 29, 0.78) 0%, rgba(35, 16, 52, 0.85) 100%);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      box-shadow: 0 0 25px rgba(239, 68, 68, 0.15);
+    }
+    .agent-thumb {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.78) 0%, rgba(28, 20, 68, 0.85) 100%);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      box-shadow: 0 0 25px rgba(59, 130, 246, 0.15);
+    }
+    .agent-editor {
+      background: linear-gradient(135deg, rgba(88, 28, 135, 0.78) 0%, rgba(28, 18, 62, 0.85) 100%);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      box-shadow: 0 0 25px rgba(168, 85, 247, 0.15);
+    }
+
+    /* Pro Banner */
+    .pro-card {
+      background: linear-gradient(135deg, rgba(30, 27, 75, 0.9) 0%, rgba(88, 28, 135, 0.65) 100%);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      box-shadow: 0 0 25px rgba(234, 179, 8, 0.15);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070514;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3b2d71;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7c3aed;
+    }
+
+    .nav-active {
+      background: linear-gradient(90deg, #7c3aed 0%, #5b21b6 100%);
+      box-shadow: 0 4px 18px rgba(124, 58, 237, 0.5);
+    }
+
+    .btn-purple {
+      background: linear-gradient(90deg, #7c3aed 0%, #6d28d9 100%);
+      box-shadow: 0 4px 15px rgba(124, 58, 237, 0.45);
+      transition: all 0.2s ease;
+    }
+    .btn-purple:hover {
+      filter: brightness(1.15);
+      transform: scale(1.03);
+    }
+  </style>
+</head>
+<body class="p-3 md:p-5 select-none">
+
+  <div class="max-w-[1600px] mx-auto flex flex-col lg:flex-row gap-5">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="w-full lg:w-[245px] shrink-0 glass-panel rounded-3xl p-4 flex flex-col justify-between">
+      <div>
+        <!-- Brand Logo -->
+        <div class="text-center pt-2 pb-5 border-b border-white/10">
+          <div class="w-12 h-12 mx-auto mb-2 rounded-2xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/40">
+            <i class="fa-solid fa-sparkles text-2xl text-white"></i>
+          </div>
+          <h1 class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 bg-clip-text text-transparent">
+            Arjun AI
+          </h1>
+          <p class="text-[11px] text-slate-300 mt-1 leading-tight">
+            One Platform. 25 AI Tools.<br/>Unlimited Possibilities.
+          </p>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="mt-4 space-y-1.5 text-sm font-medium" id="sidebar-nav">
+          <button onclick="setNav(this, 'Dashboard')" class="nav-item nav-active w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-white">
+            <i class="fa-solid fa-house w-4"></i> Dashboard
+          </button>
+          <button onclick="setNav(this, 'AI Agents')" class="nav-item w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-300 hover:bg-white/5 hover:text-white transition">
+            <i class="fa-solid fa-robot w-4 text-purple-400"></i> AI Agents
+          </button>
+          <button onclick="setNav(this, 'All Tools')" class="nav-item w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-300 hover:bg-white/5 hover:text-white transition">
+            <i class="fa-solid fa-grid-2 fa-border-all w-4 text-blue-400"></i> All Tools
+          </button>
+          <button onclick="openWorkspace('AI Chat Studio')" class="nav-item w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-300 hover:bg-white/5 hover:text-white transition">
+            <i class="fa-regular fa-comment-dots w-4 text-cyan-400"></i> Chat
+          </button>
+          <button onclick="setNav(this, 'Projects')" class="nav-item w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-300 hover:bg-white/5 hover:text-white transition">
+            <i class="fa-regular fa-folder w-4 text-indigo-400"></i> Projects
+          </button>
+          <button onclick="setNav(this, 'History')" class="nav-item w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-300 hover:bg-white/5 hover:text-white transition">
+            <i class="fa-solid fa-clock-rotate-left w-4 text-emerald-400"></i> History
+          </button>
+          <button onclick="setNav(this, 'Favorites')" class="nav-item w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-300 hover:bg-white/5 hover:text-white transition">
+            <i class="fa-regular fa-star w-4 text-amber-400"></i> Favorites
+          </button>
+          <button onclick="openProModal()" class="nav-item w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-amber-300 hover:bg-amber-500/10 transition font-semibold">
+            <i class="fa-solid fa-crown w-4 text-amber-400"></i> Premium
+          </button>
+
+          <div class="pt-3 mt-3 border-t border-white/10 space-y-1.5">
+            <button onclick="showToast('Settings opened')" class="w-full flex items-center gap-3 px-4 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-white transition">
+              <i class="fa-solid fa-gear w-4"></i> Settings
+            </button>
+            <button onclick="showToast('24/7 Priority Support Ready')" class="w-full flex items-center gap-3 px-4 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-white transition">
+              <i class="fa-regular fa-circle-question w-4"></i> Help & Support
+            </button>
+            <button onclick="showToast('Logged in as Arjun Rana (Pro)')" class="w-full flex items-center gap-3 px-4 py-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-rose-400 transition">
+              <i class="fa-solid fa-right-from-bracket w-4"></i> Logout
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Upgrade to Pro Box -->
+      <div class="mt-6 rounded-2xl p-4 text-center bg-gradient-to-b from-purple-900/50 to-indigo-950/80 border border-amber-400/30">
+        <div class="w-9 h-9 mx-auto mb-2 rounded-full bg-amber-400/20 flex items-center justify-center text-amber-400">
+          <i class="fa-solid fa-crown"></i>
+        </div>
+        <h4 class="font-bold text-amber-300 text-sm">Upgrade to Pro</h4>
+        <p class="text-[11px] text-slate-300 mt-0.5 mb-3">Unlock All Features</p>
+        <button onclick="openProModal()" class="w-full py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-bold text-xs hover:brightness-110 transition shadow-lg shadow-amber-500/25">
+          Go Pro <i class="fa-solid fa-arrow-right ml-1"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 flex flex-col gap-5">
+
+      <!-- TOP HEADER BAR -->
+      <header class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <!-- Search Input -->
+        <div class="relative w-full md:max-w-xl mx-auto">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input
+            type="text"
+            id="toolSearch"
+            onkeyup="filterTools()"
+            placeholder="Search 25 AI Tools... (e.g. Generate image, write script)"
+            class="w-full pl-11 pr-4 py-2.5 rounded-full bg-[#13102b]/90 border border-purple-500/30 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-500/25 transition"
+          />
+        </div>
+
+        <!-- User Profile & Notification -->
+        <div class="flex items-center gap-4 self-end md:self-auto">
+          <button onclick="showToast('3 New AI Agent updates available!')" class="relative p-2.5 rounded-full glass-panel hover:border-purple-400 transition">
+            <i class="fa-regular fa-bell text-slate-200"></i>
+            <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-500 text-[11px] font-bold flex items-center justify-center">3</span>
+          </button>
+
+          <div class="flex items-center gap-3 glass-panel px-3 py-1.5 rounded-full">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-purple-500 to-amber-400 p-0.5">
+              <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=ArjunRana&backgroundColor=1e1b4b" alt="Arjun Rana" class="w-full h-full rounded-full object-cover" />
+            </div>
+            <div class="pr-2">
+              <div class="text-xs font-bold flex items-center gap-1">
+                Arjun Rana <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+              </div>
+              <div class="text-[11px] text-amber-400 font-semibold flex items-center gap-1">
+                <i class="fa-solid fa-crown text-[10px]"></i> Premium
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- HERO WELCOME SECTION -->
+      <section class="relative rounded-3xl p-6 md:px-8 md:py-6 overflow-hidden glass-panel border-purple-500/30 flex flex-col lg:flex-row items-center justify-between gap-6">
+        <!-- Decorative AI Glow -->
+        <div class="absolute -left-10 -bottom-10 w-56 h-56 bg-blue-600/25 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute right-1/3 top-0 w-64 h-64 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="flex items-center gap-5 z-10">
+          <!-- AI Avatar Emblem -->
+          <div class="hidden sm:flex w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-500/30 to-purple-600/30 border border-cyan-400/40 items-center justify-center shrink-0 shadow-lg shadow-cyan-500/20">
+            <i class="fa-solid fa-robot text-4xl text-cyan-300"></i>
+          </div>
+
+          <div>
+            <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight">
+              Welcome Back, <span class="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Arjun Rana</span> 👋
+            </h2>
+            <p class="text-slate-300 text-sm md:text-base mt-1">
+              Your Ultimate AI Creator Studio – Work Smarter, Create Better!
+            </p>
+          </div>
+        </div>
+
+        <!-- Handwritten Tagline -->
+        <div class="hidden xl:block handwriting text-2xl text-indigo-200/90 -rotate-6 select-none">
+          Dream Big...<br/>Create Bigger...
+        </div>
+
+        <!-- Stats Pill Box -->
+        <div class="grid grid-cols-3 divide-x divide-white/10 glass-card rounded-2xl px-4 py-3 z-10 w-full lg:w-auto">
+          <div class="px-4 text-center">
+            <i class="fa-solid fa-rocket text-purple-400 text-sm mb-1"></i>
+            <div class="text-xl font-extrabold">25</div>
+            <div class="text-[11px] text-slate-400">AI Tools</div>
+          </div>
+          <div class="px-4 text-center">
+            <i class="fa-solid fa-bolt text-amber-400 text-sm mb-1"></i>
+            <div class="text-xl font-extrabold">4</div>
+            <div class="text-[11px] text-slate-400">Active Agents</div>
+          </div>
+          <div class="px-4 text-center">
+            <i class="fa-solid fa-chart-line text-emerald-400 text-sm mb-1"></i>
+            <div class="text-xl font-extrabold">100%</div>
+            <div class="text-[11px] text-slate-400">Productivity</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI AGENTS SECTION -->
+      <section class="glass-panel rounded-3xl p-5">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2.5">
+            <i class="fa-solid fa-star text-amber-400 text-lg"></i>
+            <h3 class="text-lg font-bold">AI Agents</h3>
+            <span class="text-xs text-slate-400 hidden sm:inline">Your Smart AI Assistants</span>
+          </div>
+          <button onclick="showToast('All 4 Smart Agents are Online & Active')" class="text-xs font-semibold text-purple-400 hover:text-purple-300 transition">
+            View All Agents <i class="fa-solid fa-arrow-right ml-1"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- Instagram Agent -->
+          <div class="agent-insta rounded-2xl p-4 relative overflow-hidden flex flex-col justify-between min-h-[165px]">
+            <i class="fa-solid fa-heart absolute right-3 top-3 text-pink-400/20 text-5xl pointer-events-none"></i>
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white text-xl shadow-md mb-3">
+                <i class="fa-brands fa-instagram"></i>
+              </div>
+              <h4 class="font-bold text-base">Instagram Agent</h4>
+              <p class="text-xs text-slate-300 mt-1">Create posts, reels & grow your audience</p>
+            </div>
+            <div class="flex items-center justify-between mt-4 pt-2">
+              <span class="flex items-center gap-1.5 text-xs text-emerald-400 font-medium">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Active
+              </span>
+              <button onclick="openWorkspace('Instagram Agent')" class="btn-purple px-4 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5">
+                Open <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- YouTube Agent -->
+          <div class="agent-yt rounded-2xl p-4 relative overflow-hidden flex flex-col justify-between min-h-[165px]">
+            <i class="fa-solid fa-arrow-trend-up absolute right-3 top-3 text-red-400/20 text-5xl pointer-events-none"></i>
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-red-600 flex items-center justify-center text-white text-xl shadow-md mb-3">
+                <i class="fa-brands fa-youtube"></i>
+              </div>
+              <h4 class="font-bold text-base">YouTube Agent</h4>
+              <p class="text-xs text-slate-300 mt-1">Generate scripts, titles & automate uploads</p>
+            </div>
+            <div class="flex items-center justify-between mt-4 pt-2">
+              <span class="flex items-center gap-1.5 text-xs text-emerald-400 font-medium">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Active
+              </span>
+              <button onclick="openWorkspace('YouTube Agent')" class="btn-purple px-4 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5">
+                Open <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Thumbnail Agent -->
+          <div class="agent-thumb rounded-2xl p-4 relative overflow-hidden flex flex-col justify-between min-h-[165px]">
+            <i class="fa-solid fa-wand-magic-sparkles absolute right-3 top-3 text-blue-400/20 text-5xl pointer-events-none"></i>
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-blue-500 to-cyan-400 flex items-center justify-center text-white text-xl shadow-md mb-3">
+                <i class="fa-regular fa-image"></i>
+              </div>
+              <h4 class="font-bold text-base">Thumbnail Agent</h4>
+              <p class="text-xs text-slate-300 mt-1">Design stunning thumbnails with AI</p>
+            </div>
+            <div class="flex items-center justify-between mt-4 pt-2">
+              <span class="flex items-center gap-1.5 text-xs text-emerald-400 font-medium">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Active
+              </span>
+              <button onclick="openWorkspace('Thumbnail Agent')" class="btn-purple px-4 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5">
+                Open <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Editor Agent -->
+          <div class="agent-editor rounded-2xl p-4 relative overflow-hidden flex flex-col justify-between min-h-[165px]">
+            <i class="fa-solid fa-scissors absolute right-3 top-3 text-purple-400/20 text-5xl pointer-events-none"></i>
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-500 flex items-center justify-center text-white text-xl shadow-md mb-3">
+                <i class="fa-solid fa-clapperboard"></i>
+              </div>
+              <h4 class="font-bold text-base">Editor Agent</h4>
+              <p class="text-xs text-slate-300 mt-1">Edit videos, add captions & more</p>
+            </div>
+            <div class="flex items-center justify-between mt-4 pt-2">
+              <span class="flex items-center gap-1.5 text-xs text-emerald-400 font-medium">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Active
+              </span>
+              <button onclick="openWorkspace('Editor Agent')" class="btn-purple px-4 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5">
+                Open <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM SECTION: 25 AI TOOLS + RIGHT SIDEBAR -->
+      <div class="flex flex-col xl:flex-row gap-5">
+
+        <!-- 25 AI TOOLS GRID -->
+        <section class="flex-1 glass-panel rounded-3xl p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-wrench text-purple-400"></i>
+              <h3 class="text-lg font-bold">25 AI Tools</h3>
+              <span class="text-xs text-slate-400 hidden sm:inline">Explore all powerful AI tools in one place</span>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap items-center gap-1.5 text-xs" id="categoryTabs">
+              <button onclick="filterCategory('All', this)" class="cat-btn px-3 py-1 rounded-full bg-purple-600 text-white font-semibold">All</button>
+              <button onclick="filterCategory('Chat', this)" class="cat-btn px-3 py-1 rounded-full bg-white/5 text-slate-300 hover:bg-white/10">Chat</button>
+              <button onclick="filterCategory('Image', this)" class="cat-btn px-3 py-1 rounded-full bg-white/5 text-slate-300 hover:bg-white/10">Image</button>
+              <button onclick="filterCategory('Video', this)" class="cat-btn px-3 py-1 rounded-full bg-white/5 text-slate-300 hover:bg-white/10">Video</button>
+              <button onclick="filterCategory('Audio', this)" class="cat-btn px-3 py-1 rounded-full bg-white/5 text-slate-300 hover:bg-white/10">Audio</button>
+              <button onclick="filterCategory('Code', this)" class="cat-btn px-3 py-1 rounded-full bg-white/5 text-slate-300 hover:bg-white/10">Code</button>
+              <button onclick="filterCategory('Research', this)" class="cat-btn px-3 py-1 rounded-full bg-white/5 text-slate-300 hover:bg-white/10">Research</button>
+              <button onclick="filterCategory('Productivity', this)" class="cat-btn px-3 py-1 rounded-full bg-white/5 text-slate-300 hover:bg-white/10">Productivity</button>
+            </div>
+          </div>
+
+          <!-- 5x5 Tools Grid -->
+          <div id="toolsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </section>
+
+        <!-- RIGHT SIDEBAR PANEL -->
+        <aside class="w-full xl:w-[270px] shrink-0 flex flex-col gap-4">
+
+          <!-- Your AI Power Pro Card -->
+          <div class="pro-card rounded-2xl p-4 relative overflow-hidden">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-purple-200 flex items-center gap-1">
+                <i class="fa-solid fa-bolt text-amber-400"></i> Your AI Power
+              </span>
+              <i class="fa-solid fa-crown text-2xl text-amber-400 drop-shadow"></i>
+            </div>
+            <div class="text-2xl font-extrabold text-white mt-1">Pro</div>
+            <div class="text-xs text-amber-300 font-medium mt-0.5">Unlocked All Features</div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="glass-panel rounded-2xl p-4">
+            <h4 class="font-bold text-sm mb-3">Quick Actions</h4>
+            <div class="space-y-2 text-xs font-medium">
+              <button onclick="openWorkspace('AI Image Generator')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/5 hover:bg-purple-600/30 border border-white/5 hover:border-purple-400/50 transition text-left">
+                <i class="fa-regular fa-image text-purple-400 w-4"></i> Generate Image
+              </button>
+              <button onclick="openWorkspace('AI Blog Writer')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/5 hover:bg-purple-600/30 border border-white/5 hover:border-purple-400/50 transition text-left">
+                <i class="fa-solid fa-pen-nib text-blue-400 w-4"></i> Write a Blog
+              </button>
+              <button onclick="openWorkspace('AI Video Creator')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/5 hover:bg-purple-600/30 border border-white/5 hover:border-purple-400/50 transition text-left">
+                <i class="fa-solid fa-video text-pink-400 w-4"></i> Create Video
+              </button>
+              <button onclick="openWorkspace('Deep Research AI')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/5 hover:bg-purple-600/30 border border-white/5 hover:border-purple-400/50 transition text-left">
+                <i class="fa-solid fa-magnifying-glass text-cyan-400 w-4"></i> Search Research
+              </button>
+              <button onclick="openWorkspace('Suno Music Studio')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/5 hover:bg-purple-600/30 border border-white/5 hover:border-purple-400/50 transition text-left">
+                <i class="fa-solid fa-music text-amber-400 w-4"></i> Make Music
+              </button>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="glass-panel rounded-2xl p-4 flex-1">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="font-bold text-sm">Recent Activity</h4>
+              <button onclick="showToast('Showing full activity log')" class="text-[11px] text-purple-400 hover:underline">View All</button>
+            </div>
+            <div class="space-y-3" id="recentActivityList">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
+                  <i class="fa-regular fa-image text-xs"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-semibold">Thumbnail created</div>
+                  <div class="text-[10px] text-slate-400">2 min ago</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-red-500/20 text-red-400 flex items-center justify-center shrink-0">
+                  <i class="fa-brands fa-youtube text-xs"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-semibold">YouTube script ready</div>
+                  <div class="text-[10px] text-slate-400">5 min ago</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-pink-500/20 text-pink-400 flex items-center justify-center shrink-0">
+                  <i class="fa-brands fa-instagram text-xs"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-semibold">Instagram post draft</div>
+                  <div class="text-[10px] text-slate-400">8 min ago</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+
+      <!-- BOTTOM FOOTER BANNER -->
+      <footer class="glass-panel rounded-2xl px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 border-purple-500/40">
+        <div class="flex items-center gap-2 text-xs md:text-sm font-semibold text-center sm:text-left">
+          <i class="fa-solid fa-bolt text-amber-400"></i>
+          <span>Arjun AI – 25 AI Tools + Smart Agents = Your Complete AI Workspace</span>
+        </div>
+        <button onclick="openWorkspace('Arjun AI Unified Studio')" class="btn-purple px-5 py-2 rounded-full text-xs font-bold flex items-center gap-2 shrink-0">
+          Start Creating <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- INTERACTIVE AI WORKSPACE MODAL -->
+  <div id="workspaceModal" class="fixed inset-0 bg-black/75 backdrop-blur-md hidden items-center justify-center p-4 z-50">
+    <div class="glass-panel border-purple-500/50 rounded-3xl max-w-xl w-full p-6 relative animate-fadeIn">
+      <button onclick="closeWorkspace()" class="absolute right-5 top-5 w-8 h-8 rounded-full bg-white/10 hover:bg-rose-500/80 flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-purple-600 flex items-center justify-center">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <div>
+          <h3 id="modalToolTitle" class="text-lg font-bold">AI Tool Workspace</h3>
+          <p class="text-xs text-emerald-400">● Connected to Arjun AI Pro Engine</p>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <label class="text-xs text-slate-300 font-medium block">Enter your prompt or idea:</label>
+        <textarea id="aiPromptInput" rows="3" placeholder="Describe what you want to create..." class="w-full rounded-2xl bg-[#0b091f] border border-purple-500/30 p-3 text-sm text-white focus:outline-none focus:border-purple-400"></textarea>
+
+        <div class="flex justify-end">
+          <button onclick="runAiSimulation()" class="btn-purple px-5 py-2 rounded-xl text-xs font-bold flex items-center gap-2">
+            <i class="fa-solid fa-sparkles"></i> Generate Output
+          </button>
+        </div>
+
+        <div id="aiOutputBox" class="hidden rounded-2xl bg-[#0b091f]/90 border border-white/10 p-4 text-xs text-slate-200 leading-relaxed max-h-48 overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 glass-panel border-purple-400/60 px-4 py-2.5 rounded-xl text-xs font-semibold shadow-2xl translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toastText">Action completed</span>
+  </div>
+
+  <script>
+    // Complete 25 AI Tools Dataset matching the UI
+    const aiTools = [
+      { name: "ChatGPT", sub: "AI Chat", cat: "Chat", icon: "fa-solid fa-comments", color: "text-emerald-400 bg-emerald-500/15" },
+      { name: "Meta AI", sub: "Assistant", cat: "Chat", icon: "fa-solid fa-circle-notch", color: "text-blue-400 bg-blue-500/15" },
+      { name: "Gemini", sub: "Google AI", cat: "Chat", icon: "fa-solid fa-sparkles", color: "text-indigo-400 bg-indigo-500/15" },
+      { name: "Doubao", sub: "AI Chat", cat: "Chat", icon: "fa-solid fa-comment-dots", color: "text-sky-400 bg-sky-500/15" },
+      { name: "Claude", sub: "AI Assistant", cat: "Code", icon: "fa-solid fa-sun", color: "text-orange-400 bg-orange-500/15" },
+
+      { name: "Character.AI", sub: "AI Characters", cat: "Chat", icon: "fa-solid fa-user-astronaut", color: "text-slate-200 bg-white/10" },
+      { name: "DeepSeek", sub: "Deep Research", cat: "Code", icon: "fa-solid fa-brain", color: "text-blue-400 bg-blue-500/15" },
+      { name: "Quark", sub: "Smart Search", cat: "Research", icon: "fa-solid fa-atom", color: "text-cyan-400 bg-cyan-500/15" },
+      { name: "Copilot", sub: "Microsoft AI", cat: "Productivity", icon: "fa-brands fa-microsoft", color: "text-teal-400 bg-teal-500/15" },
+      { name: "Qwen", sub: "Alibaba AI", cat: "Code", icon: "fa-solid fa-cube", color: "text-purple-400 bg-purple-500/15" },
+
+      { name: "Grok", sub: "Real-time AI", cat: "Chat", icon: "fa-solid fa-slash", color: "text-white bg-white/10" },
+      { name: "Kimi", sub: "Long Context", cat: "Research", icon: "fa-solid fa-k", color: "text-blue-300 bg-blue-500/15" },
+      { name: "Perplexity", sub: "Research AI", cat: "Research", icon: "fa-solid fa-compass", color: "text-cyan-300 bg-cyan-500/15" },
+      { name: "Suno", sub: "Music AI", cat: "Audio", icon: "fa-solid fa-music", color: "text-pink-400 bg-pink-500/15" },
+      { name: "Nova", sub: "AI Assistant", cat: "Productivity", icon: "fa-solid fa-microchip", color: "text-emerald-300 bg-emerald-500/15" },
+
+      { name: "Seekee", sub: "Search AI", cat: "Research", icon: "fa-solid fa-magnifying-glass", color: "text-indigo-300 bg-indigo-500/15" },
+      { name: "Polish", sub: "AI Editor", cat: "Image", icon: "fa-solid fa-wand-magic", color: "text-rose-400 bg-rose-500/15" },
+      { name: "Netdisk AI", sub: "Cloud AI", cat: "Productivity", icon: "fa-solid fa-cloud", color: "text-sky-400 bg-sky-500/15" },
+      { name: "Jimeng AI", sub: "Image & Video", cat: "Video", icon: "fa-solid fa-film", color: "text-cyan-400 bg-cyan-500/15" },
+      { name: "MiniMax", sub: "Multimodal AI", cat: "Video", icon: "fa-solid fa-wave-square", color: "text-red-400 bg-red-500/15" },
+
+      { name: "Poe", sub: "All-in-One Chat", cat: "Chat", icon: "fa-solid fa-robot", color: "text-violet-400 bg-violet-500/15" },
+      { name: "Notion AI", sub: "Productivity", cat: "Productivity", icon: "fa-solid fa-file-lines", color: "text-slate-200 bg-white/10" },
+      { name: "Emochi", sub: "AI Companion", cat: "Chat", icon: "fa-solid fa-face-smile", color: "text-amber-300 bg-amber-500/15" },
+      { name: "PolyBuzz", sub: "AI Chat", cat: "Chat", icon: "fa-solid fa-message", color: "text-indigo-400 bg-indigo-500/15" },
+      { name: "Dola (Cici)", sub: "AI Assistant", cat: "Productivity", icon: "fa-solid fa-headset", color: "text-purple-300 bg-purple-500/15" }
+    ];
+
+    let activeCategory = "All";
+
+    function renderTools() {
+      const grid = document.getElementById("toolsGrid");
+      const query = document.getElementById("toolSearch").value.toLowerCase();
+
+      const filtered = aiTools.filter(tool => {
+        const matchesCat = activeCategory === "All" || tool.cat === activeCategory;
+        const matchesSearch = tool.name.toLowerCase().includes(query) || tool.sub.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+
+      grid.innerHTML = filtered.map(tool => `
+        <div onclick="openWorkspace('${tool.name}')" class="glass-card rounded-2xl p-3 flex items-center justify-between cursor-pointer group">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl ${tool.color} flex items-center justify-center shrink-0 text-sm">
+              <i class="${tool.icon}"></i>
+            </div>
+            <div class="truncate">
+              <div class="text-xs font-bold text-white truncate group-hover:text-purple-300 transition">${tool.name}</div>
+              <div class="text-[10px] text-slate-400 truncate">${tool.sub}</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-[10px] text-slate-500 group-hover:text-white group-hover:translate-x-0.5 transition"></i>
+        </div>
+      `).join("");
+    }
+
+    function filterCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => {
+        b.classList.remove("bg-purple-600", "text-white", "font-semibold");
+        b.classList.add("bg-white/5", "text-slate-300");
+      });
+      btn.classList.remove("bg-white/5", "text-slate-300");
+      btn.classList.add("bg-purple-600", "text-white", "font-semibold");
+      renderTools();
+    }
+
+    function filterTools() {
+      renderTools();
+    }
+
+    function setNav(el, name) {
+      document.querySelectorAll(".nav-item").forEach(item => {
+        item.classList.remove("nav-active", "text-white");
+        item.classList.add("text-slate-300");
+      });
+      el.classList.add("nav-active", "text-white");
+      el.classList.remove("text-slate-300");
+      showToast(`Switched to ${name}`);
+    }
+
+    function openWorkspace(toolName) {
+      document.getElementById("modalToolTitle").innerText = toolName;
+      document.getElementById("aiPromptInput").value = "";
+      document.getElementById("aiOutputBox").classList.add("hidden");
+      document.getElementById("workspaceModal").classList.remove("hidden");
+      document.getElementById("workspaceModal").classList.add("flex");
+    }
+
+    function closeWorkspace() {
+      document.getElementById("workspaceModal").classList.add("hidden");
+      document.getElementById("workspaceModal").classList.remove("flex");
+    }
+
+    function runAiSimulation() {
+      const prompt = document.getElementById("aiPromptInput").value.trim();
+      const tool = document.getElementById("modalToolTitle").innerText;
+      const outBox = document.getElementById("aiOutputBox");
+
+      if (!prompt) {
+        showToast("Please enter a prompt first!");
+        return;
+      }
+
+      outBox.classList.remove("hidden");
+      outBox.innerHTML = `<span class="text-purple-400 animate-pulse">⚡ ${tool} is generating response...</span>`;
+
+      setTimeout(() => {
+        outBox.innerHTML = `
+          <div class="font-bold text-emerald-400 mb-1">✓ Generated by ${tool}:</div>
+          <p>Here is your AI-crafted output for <strong>"${prompt}"</strong>. Your project has been saved to your Arjun AI workspace history.</p>
+        `;
+        addRecentActivity(`${tool} task completed`);
+      }, 700);
+    }
+
+    function addRecentActivity(text) {
+      const list = document.getElementById("recentActivityList");
+      const item = document.createElement("div");
+      item.className = "flex items-center gap-3";
+      item.innerHTML = `
+        <div class="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-sparkles text-xs"></i>
+        </div>
+        <div>
+          <div class="text-xs font-semibold">${text}</div>
+          <div class="text-[10px] text-slate-400">Just now</div>
+        </div>
+      `;
+      list.prepend(item);
+    }
+
+    function openProModal() {
+      showToast("Arjun AI Pro Plan is already active on your account!");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastText").innerText = msg;
+      toast.classList.remove("translate-y-20", "opacity-0");
+      setTimeout(() => {
+        toast.classList.add("translate-y-20", "opacity-0");
+      }, 2600);
+    }
+
+    // Initialize 25 tools on load
+    renderTools();
+  </script>
+</body>
+</html>
